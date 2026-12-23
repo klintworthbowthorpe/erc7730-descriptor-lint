@@ -1,0 +1,40 @@
+{
+  "$schema": "https://github.com/ethereum/clear-signing-erc7730-registry/blob/main/specs/erc7730-v1.schema.json",
+  "context": {
+    "contract": {
+      "deployments": [
+        { "chainId": 8453, "address": "0x1111111111111111111111111111111111111111" }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "ExampleVault",
+    "info": {
+      "legalName": "ExampleVault Labs",
+      "url": "https://example.org"
+    }
+  },
+  "display": {
+    "formats": {
+      "deposit(address token,uint256 amount,address receiver)": {
+        "intent": "Deposit tokens into ExampleVault",
+        "interpolatedIntent": "Deposit {amount} to {receiver}",
+        "fields": [
+          {
+            "path": "amount",
+            "label": "Deposit amount",
+            "format": "tokenAmount",
+            "params": { "tokenPath": "token" }
+          },
+          {
+            "path": "receiver",
+            "label": "Recipient",
+            "format": "addressName",
+            "params": { "types": ["eoa", "wallet"] }
+          }
+        ],
+        "excluded": ["token"]
+      }
+    }
+  }
+}
