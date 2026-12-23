@@ -1,0 +1,23 @@
+{
+  "context": {
+    "contract": {
+      "deployments": [
+        { "chain_id": 8453, "address": "invalid-addr" }
+      ]
+    }
+  },
+  "metadata": {
+    "info": { "legal_name": "Incomplete Protocol" }
+  },
+  "display": {
+    "formats": {
+      "transfer(address recipient,uint256 amount)": {
+        "interpolatedIntent": "Send {amount} to {missingRecipient}",
+        "fields": [
+          { "path": "amount", "label": "Amount", "format": "tokenAmount" }
+        ],
+        "exluded": []
+      }
+    }
+  }
+}
