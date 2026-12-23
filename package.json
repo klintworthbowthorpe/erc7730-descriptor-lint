@@ -1,0 +1,14 @@
+{
+  "name": "erc7730-descriptor-lint",
+  "version": "0.1.0",
+  "description": "Zero-dependency static linter for ERC-7730 Clear Signing descriptors (blind-signing risk, placeholder alignment, excluded coverage, and typo detection).",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "lint": "node src/lint.mjs"
+  }
+}
