@@ -1,0 +1,49 @@
+{
+  "context": {
+    "contract": {
+      "deployments": [
+        { "chainId": 1, "address": "0x2222222222222222222222222222222222222222" }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "BuggyBridge",
+    "info": { "url": "https://buggy.example" }
+  },
+  "display": {
+    "formats": {
+      "bridgeOrder(uint256 destChainId,address tokenOut,uint256 amountOut)": {
+        "interpolatedIntent": "Bridge {amountOut} to {destChainId}",
+        "fields": [
+          {
+            "path": "amountOut",
+            "label": "Token to receive",
+            "format": "tokenAmount",
+            "params": { "tokenPath": "tokenOut" }
+          },
+          {
+            "path": "destChainId",
+            "label": "Destination Chain",
+            "format": "chainId",
+            "visible": { "ifNotIn": [1, 10] }
+          },
+          {
+            "path": "destChainId",
+            "label": "Destination Chain",
+            "format": "raw",
+            "visible": { "ifNotIn": [8453, 42161] }
+          }
+        ],
+        "excluded": ["tokenOut"]
+      },
+      "approve(address spender,uint256 tokenId)": {
+        "interpolatedIntent": "Grant access to {spender} for token {tokenId}",
+        "fields": [
+          { "path": "spender", "label": "Spender", "format": "addressName" },
+          { "path": "tokenId", "label": "Token ID", "format": "raw" }
+        ],
+        "excluded": []
+      }
+    }
+  }
+}
