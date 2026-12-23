@@ -1,0 +1,73 @@
+{
+  "$schema": "https://github.com/ethereum/clear-signing-erc7730-registry/blob/main/specs/erc7730-v1.schema.json",
+  "context": {
+    "contract": {
+      "deployments": [
+        { "chainId": 8453, "address": "0x1111111111111111111111111111111111111111" }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "ExampleCrossChain",
+    "info": {
+      "legalName": "Example Protocol Labs",
+      "url": "https://example.org"
+    }
+  },
+  "display": {
+    "formats": {
+      "bridgeOrder(uint256 destChainId,address tokenOut,uint256 amountOut,address receiver)": {
+        "intent": "Bridge tokens to destination chain",
+        "interpolatedIntent": "Receive {amountOut} on {destChainId} at {receiver}",
+        "fields": [
+          {
+            "path": "amountOut",
+            "label": "Amount to receive",
+            "format": "tokenAmount",
+            "params": { "tokenPath": "tokenOut", "chainIdPath": "destChainId" }
+          },
+          {
+            "path": "destChainId",
+            "label": "Destination Chain",
+            "format": "chainId",
+            "visible": { "mustMatch": { "in": [1, 8453] } }
+          },
+          {
+            "path": "destChainId",
+            "label": "Destination Chain",
+            "format": "raw",
+            "visible": { "ifNotIn": [1, 8453] }
+          },
+          {
+            "path": "receiver",
+            "label": "Recipient",
+            "format": "addressName",
+            "params": { "types": ["eoa", "wallet"] }
+          }
+        ],
+        "excluded": ["tokenOut"]
+      },
+      "approve(address spender,uint256 tokenId)": {
+        "intent": [
+          { "value": "Revoke access to NFT", "visible": { "mustMatch": { "eq": "0x0000000000000000000000000000000000000000" } } },
+          { "value": "Approve NFT access", "visible": { "ifNotIn": ["0x0000000000000000000000000000000000000000"] } }
+        ],
+        "interpolatedIntent": "Update access for {spender} on token {tokenId}",
+        "fields": [
+          {
+            "path": "spender",
+            "label": "Spender (0x0 revokes)",
+            "format": "addressName",
+            "visible": { "mustMatch": { "eq": "0x0000000000000000000000000000000000000000" } }
+          },
+          {
+            "path": "tokenId",
+            "label": "Token ID",
+            "format": "raw"
+          }
+        ],
+        "excluded": []
+      }
+    }
+  }
+}
