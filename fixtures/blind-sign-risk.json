@@ -1,0 +1,25 @@
+{
+  "context": {
+    "contract": {
+      "deployments": [
+        { "chainId": 1, "address": "0x2222222222222222222222222222222222222222" }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "RiskyRouter",
+    "info": { "url": "https://risky.example" }
+  },
+  "display": {
+    "formats": {
+      "swap(uint256 amountIn,uint256 minOut,address recipient)": {
+        "interpolatedIntent": "Interact with contract",
+        "fields": [
+          { "path": "amountIn", "label": "Chain", "format": "raw" },
+          { "path": "minOut", "label": "Chain", "format": "token_amount" }
+        ],
+        "excluded": ["amountIn"]
+      }
+    }
+  }
+}
